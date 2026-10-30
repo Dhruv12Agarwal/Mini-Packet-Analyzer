@@ -2,17 +2,17 @@ import struct
 import ipaddress
 
 def parse_ipv4(packet):
-    
+
     if len(packet) < 20:
         raise ValueError("Packet is too small to conatin an IPv4 header")
-    
+
     first_byte = packet[0]
-    
+
     version = first_byte >> 4
     ihl = first_byte & 0x0F
-    
+
     header_length = ihl * 4
-    
+
     if version != 4:
         raise ValueError("Invalid IP version: expected IPv4")
 
@@ -31,7 +31,7 @@ def parse_ipv4(packet):
 
     flags_fragment = struct.unpack("!H", packet[6:8])[0]
 
-    flags = (flags_fragment >> 13) & 0x111
+    flags = (flags_fragment >> 13) &0x07
     fragment_offset = flags_fragment & 0x1FFF
 
     ttl = packet[8]
