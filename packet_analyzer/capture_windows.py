@@ -5,9 +5,6 @@ import libpcap
 
 libpcap.config(LIBPCAP="npcap")
 
-DEFAULT_INTERFACE = (
-    r"\Device\NPF_{3A6B29F5-17B4-40F1-8BB6-B976526EE64C}"
-)
 
 SNAPLEN = 65535
 TIMEOUT_MS = 1000
@@ -60,6 +57,30 @@ def get_interfaces():
 
     return interfaces
 
+def select_interface():
+    interfaces = get_interfaces()
+
+    if not interfaces:
+        raise RuntimeError("No network interfaces found.")
+
+    print("\nAvailable Network Interfaces:")
+
+    for index, device in enumerate(interfaces, start=1):
+        print(f"{index}. {device['description']}")
+        print(f"Name: {device['name']}")
+
+    while True:
+        try:
+            choice = int(input("\nSelect interface number: "))
+
+            if 1 <= choice <= len(interfaces):
+                selected = interfaces[choice - 1]
+                return selected["name"]
+
+            print("Invalid selection. Choose an available number.")
+
+        except ValueError:
+            print("Please enter a valid number.")
 
 def extract_ipv4_packet(frame, datalink):
 
@@ -127,7 +148,7 @@ def capture_packets(packet_count=10, interface=None, timeout_ms=TIMEOUT_MS):
         raise ValueError("packet_count must be at least 1")
 
     if interface is None:
-        interface = DEFAULT_INTERFACE
+        interface = select_interface()
 
     interface_bytes = interface.encode("utf-8")
 
