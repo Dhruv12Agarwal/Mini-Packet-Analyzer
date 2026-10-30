@@ -13,7 +13,7 @@ class TestUDPParser(unittest.TestCase):
 
         header = struct.pack(
             "!HHHH",
-            49152,       # Source port
+            49152,       
             8080,        # Destination port
             udp_length,  # UDP length
             0x2E81       # Checksum
@@ -27,8 +27,8 @@ class TestUDPParser(unittest.TestCase):
 
         result = parse_udp(packet)
 
-        self.assertEqual(result["src_port"], 49152)
-        self.assertEqual(result["dest_port"], 8080)
+        self.assertEqual(result["source_port"], 49152)
+        self.assertEqual(result["destination_port"], 8080)
         self.assertEqual(result["length"], 20)
         self.assertEqual(result["checksum"], 0x2E81)
         self.assertEqual(result["payload"], b"HELLO SERVER")
