@@ -2,7 +2,7 @@ import struct
 
 def parse_tcp(tcp_segment, ip_payload_length=None):
     if len(tcp_segment) < 20:
-        raise ValidError("TCP segment is too small")
+        raise ValueError("TCP segment is too small")
 
     source_port, destination_port = struct.unpack("!HH", tcp_segment[0:4])
 
