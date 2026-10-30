@@ -14,6 +14,10 @@ def parse_tcp(tcp_segment, ip_payload_length=None):
     header_length = data_offset * 4
 
     reserved = (offset_reserved_ns >> 1) & 0x07
+
+    if reserved != 0:
+        raise ValueError("TCP bits must be zero")
+
     ns_flag = offset_reserved_ns & 0x01
 
     if header_length < 20 or header_length > 60:
